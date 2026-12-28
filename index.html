@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-<style>
+  <style>
     :root {
       --bg-1: #faf6ef;
       --bg-2: #f1e6d2;
@@ -145,32 +145,6 @@
       color: var(--accent);
       font-weight: 500;
       margin: 6px 0 18px;
-    }
-
-    .quick-contact {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.9rem;
-    }
-
-    .quick-contact a {
-      color: var(--primary);
-      text-decoration: none;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .quick-contact a:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      box-shadow: 0 8px 18px rgba(184, 139, 74, 0.16);
     }
 
     .photo-box {
@@ -380,127 +354,73 @@
       letter-spacing: 0.5px;
     }
 
-    /* Legacy Lightbox Modal (keep only if still used in HTML) */
-    .lightbox {
+    /* Full-Screen Mobile Photo Modal */
+    .photo-modal {
       position: fixed;
       inset: 0;
-      background: rgba(15, 24, 34, 0.9);
-      backdrop-filter: blur(6px);
+      z-index: 2147483647;
+      background: rgba(10, 15, 22, 0.96);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      z-index: 1000;
-      animation: fadeIn 0.25s ease;
+      padding: 64px 14px 20px;
     }
 
-    .lightbox.open {
+    .photo-modal.active {
       display: flex;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .lightbox img {
-      max-width: 90vw;
-      max-height: 85vh;
-      border-radius: 12px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-    }
-
-    .lightbox-btn {
-      position: absolute;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      color: #fff;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      cursor: pointer;
+    .photo-modal-stage {
+      width: 100%;
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.1rem;
+      overflow: hidden;
+    }
+
+    .photo-modal img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .photo-modal-close {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      right: max(14px, env(safe-area-inset-right));
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 50%;
+      background: rgba(20, 28, 38, 0.92);
+      color: #fff;
+      font-size: 30px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
       touch-action: manipulation;
-      transition: background 0.2s ease;
+      z-index: 2147483647;
     }
 
-    .lightbox-btn:hover {
-      background: rgba(255, 255, 255, 0.28);
-    }
-
-    .lightbox-close { top: 20px; right: 20px; }
-    .lightbox-prev { left: 20px; top: 50%; transform: translateY(-50%); }
-    .lightbox-next { right: 20px; top: 50%; transform: translateY(-50%); }
-
-    /* Full-Screen Mobile Photo Modal */
-  .photo-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 2147483647;
-  background: rgba(10, 15, 22, 0.96);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 64px 14px 20px;
-}
-
-.photo-modal.active {
-  display: flex;
-}
-
-.photo-modal-stage {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.photo-modal img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  border-radius: 10px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-}
-
-.photo-modal-close {
-  position: fixed;
-  top: max(14px, env(safe-area-inset-top));
-  right: max(14px, env(safe-area-inset-right));
-  width: 46px;
-  height: 46px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 50%;
-  background: rgba(20, 28, 38, 0.9);
-  color: #fff;
-  font-size: 30px;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 2147483647;
-}
     @media (max-width: 680px) {
       .inner-frame { padding: 24px 18px; }
       .hero { flex-direction: column-reverse; text-align: center; }
-      .quick-contact, .social-row { justify-content: center; }
+      .social-row { justify-content: center; }
       .info-grid { grid-template-columns: 1fr; }
       .info-label { min-width: 120px; }
       .hero h1 { font-size: 2.35rem; }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .lightbox-btn { width: 38px; height: 38px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      body, .biodata-card, .photo-box, .reveal, .photo-modal, .photo-modal img {
+      body, .biodata-card, .photo-box, .reveal {
         animation: none !important;
         transition: none !important;
       }
@@ -523,10 +443,9 @@
           <span class="badge">Personal Profile</span>
           <h1>Prateek Pandey</h1>
           <p class="subtitle">Banking Sector &bull; Ex-Infosys</p>
-         
         </div>
         <div class="photo-box">
-          <img src="./gallery8.jpg" alt="Prateek Pandey" class="zoomable" onerror="this.src='https://via.placeholder.com/180x220?text=Add+mypic.jpeg'" />
+          <img src="./gallery8.jpg" alt="Prateek Pandey" class="zoomable" onerror="this.src='https://via.placeholder.com/180x220?text=gallery8.jpg'" />
         </div>
       </header>
 
@@ -554,7 +473,6 @@
             <span class="info-label">Date of Birth</span>
             <span class="info-value">07-05-1994</span>
           </div>
-         
         </div>
       </section>
 
@@ -575,14 +493,14 @@
       <section class="reveal">
         <h2 class="section-title"><i class="fa-solid fa-briefcase"></i> Career &amp; Experience</h2>
         <div class="timeline-card">
-          <h3>Current Role — IT- Manager (Gujrat Gramin Bank)</h3>
+          <h3>Current Role — IT Manager (Gujarat Gramin Bank)</h3>
           <div class="meta">Present</div>
-          <p>Currently working in the banking sector in Gujarat Gramin Bank.</p>
+          <p>Currently working in the banking sector at Gujarat Gramin Bank.</p>
         </div>
         <div class="timeline-card">
           <h3>Former Software Engineer — Infosys</h3>
           <div class="meta">Ex-Infosys &bull; ~3 Years</div>
-          <p>Previously worked as a Software Engineer with Infosys for 3years.</p>
+          <p>Previously worked as a Software Engineer with Infosys for 3 years.</p>
         </div>
       </section>
 
@@ -598,7 +516,6 @@
             <span class="info-label">Mother's Name</span>
             <span class="info-value">Rajni Devi Pandey</span>
           </div>
-        
           <div class="info-item">
             <span class="info-label">Family Location</span>
             <span class="info-value">Devendra Nagar, Madhya Pradesh</span>
@@ -607,45 +524,42 @@
       </section>
 
       <!-- Photo Gallery -->
-    <section class="reveal">
-  <h2 class="section-title"><i class="fa-solid fa-images"></i> Photo Gallery</h2>
-  <div class="gallery-grid" id="galleryGrid">
-    <div class="gallery-item">
-      <img src="./gallery1.jpg" alt="Gallery photo 1" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery1.jpg'" />
-    </div>
-    <div class="gallery-item">
-      <img src="./gallery2.jpg" alt="Gallery photo 2" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery2.jpg'" />
-    </div>
-    <div class="gallery-item">
-      <img src="./gallery3.jpg" alt="Gallery photo 3" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery3.jpg'" />
-    </div>
-    <div class="gallery-item">
-      <img src="./gallery4.jpg" alt="Gallery photo 4" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery4.jpg'" />
-    </div>
-    <div class="gallery-item">
-      <img src="./gallery5.jpg" alt="Gallery photo 5" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery5.jpg'" />
-    </div>
-    <div class="gallery-item">
-      <img src="./gallery6.jpg" alt="Gallery photo 6" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery6.jpg'" />
-    </div>
-  </div>
-</section>
+      <section class="reveal">
+        <h2 class="section-title"><i class="fa-solid fa-images"></i> Photo Gallery</h2>
+        <div class="gallery-grid" id="galleryGrid">
+          <div class="gallery-item">
+            <img src="./gallery1.jpg" alt="Gallery photo 1" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery1.jpg'" />
+          </div>
+          <div class="gallery-item">
+            <img src="./gallery2.jpg" alt="Gallery photo 2" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery2.jpg'" />
+          </div>
+          <div class="gallery-item">
+            <img src="./gallery3.jpg" alt="Gallery photo 3" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery3.jpg'" />
+          </div>
+          <div class="gallery-item">
+            <img src="./gallery4.jpg" alt="Gallery photo 4" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery4.jpg'" />
+          </div>
+          <div class="gallery-item">
+            <img src="./gallery5.jpg" alt="Gallery photo 5" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery5.jpg'" />
+          </div>
+          <div class="gallery-item">
+            <img src="./gallery6.jpg" alt="Gallery photo 6" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery6.jpg'" />
+          </div>
+        </div>
+      </section>
 
-<!-- Full-Screen Mobile Photo Modal -->
-<div class="photo-modal" id="photoModal" aria-hidden="true">
-  <button type="button" class="photo-modal-close" id="photoModalClose" aria-label="Close photo">&times;</button>
-  <div class="photo-modal-stage">
-    <img id="photoModalImg" src="" alt="Full screen preview" />
-  </div>
-</div>
-
+      <!-- Full-Screen Mobile Photo Modal -->
+      <div class="photo-modal" id="photoModal" aria-hidden="true">
+        <button type="button" class="photo-modal-close" id="photoModalClose" aria-label="Close photo">&times;</button>
+        <div class="photo-modal-stage">
+          <img id="photoModalImg" src="" alt="Full screen preview" />
+        </div>
+      </div>
 
       <!-- Social & Contact -->
       <section class="reveal">
         <h2 class="section-title"><i class="fa-solid fa-address-card"></i> Social Profiles</h2>
         <div class="social-row">
-        
-
           <a class="social-link" href="https://www.instagram.com/lucky____pandey__007?fqnt=bjhiNnJ1MzdqdDd4" target="_blank" rel="noopener">
             <i class="fa-brands fa-instagram"></i> Instagram
           </a>
@@ -658,83 +572,94 @@
     </div>
   </main>
 
-  <!-- Lightbox Modal -->
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox-btn lightbox-close" id="lbClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-    <button class="lightbox-btn lightbox-prev" id="lbPrev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
-    <img id="lbImg" src="" alt="Full preview" />
-    <button class="lightbox-btn lightbox-next" id="lbNext" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
-  </div>
-
-<script>
-  (function () {
-    const modal = document.getElementById('photoModal');
-    const modalImg = document.getElementById('photoModalImg');
-    const closeBtn = document.getElementById('photoModalClose');
-    const imgs = Array.from(document.querySelectorAll('#galleryGrid .zoomable, .photo-box .zoomable'));
-    if (!modal || !modalImg || !closeBtn) return;
-
-    let idx = 0;
-    let startX = 0;
-
-    function show(i) {
-      if (!imgs.length) return;
-      idx = (i + imgs.length) % imgs.length;
-      modalImg.src = imgs[idx].currentSrc || imgs[idx].getAttribute('src');
-      modalImg.alt = imgs[idx].alt || 'Full screen preview';
-    }
-
-    function openModal(i) {
-      show(i);
-      modal.classList.add('active');
-      modal.setAttribute('aria-hidden', 'false');
-      document.documentElement.style.overflow = 'hidden';
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeModal() {
-      modal.classList.remove('active');
-      modal.setAttribute('aria-hidden', 'true');
-      document.documentElement.style.overflow = '';
-      document.body.style.overflow = '';
-    }
-
-    imgs.forEach((img, i) => {
-      img.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        openModal(i);
-      });
-    });
-
-    closeBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      closeModal();
-    });
-
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal || e.target.classList.contains('photo-modal-stage')) {
-        closeModal();
+  <script>
+    (function () {
+      // Scroll reveal
+      const reveals = document.querySelectorAll('.reveal');
+      if (reveals.length) {
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.08 });
+          reveals.forEach((el) => observer.observe(el));
+        } else {
+          reveals.forEach((el) => el.classList.add('visible'));
+        }
       }
-    });
 
-    modal.addEventListener('touchstart', (e) => {
-      if (e.touches.length === 1) startX = e.touches[0].clientX;
-    }, { passive: true });
+      // Full-screen photo modal
+      const modal = document.getElementById('photoModal');
+      const modalImg = document.getElementById('photoModalImg');
+      const closeBtn = document.getElementById('photoModalClose');
+      const imgs = Array.from(document.querySelectorAll('#galleryGrid .zoomable, .photo-box .zoomable'));
+      if (!modal || !modalImg || !closeBtn) return;
 
-    modal.addEventListener('touchend', (e) => {
-      if (!modal.classList.contains('active') || !e.changedTouches.length) return;
-      const dx = e.changedTouches[0].clientX - startX;
-      if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
-    }, { passive: true });
+      let idx = 0;
+      let startX = 0;
 
-    document.addEventListener('keydown', (e) => {
-      if (!modal.classList.contains('active')) return;
-      if (e.key === 'Escape') closeModal();
-      if (e.key === 'ArrowLeft') show(idx - 1);
-      if (e.key === 'ArrowRight') show(idx + 1);
-    });
-  })();
-</script>
+      function show(i) {
+        if (!imgs.length) return;
+        idx = (i + imgs.length) % imgs.length;
+        modalImg.src = imgs[idx].currentSrc || imgs[idx].getAttribute('src');
+        modalImg.alt = imgs[idx].alt || 'Full screen preview';
+      }
+
+      function openModal(i) {
+        show(i);
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden', 'false');
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modal.classList.remove('active');
+        modal.setAttribute('aria-hidden', 'true');
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+      }
+
+      imgs.forEach((img, i) => {
+        img.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          openModal(i);
+        });
+      });
+
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeModal();
+      });
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal || e.target.classList.contains('photo-modal-stage')) {
+          closeModal();
+        }
+      });
+
+      modal.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) startX = e.touches[0].clientX;
+      }, { passive: true });
+
+      modal.addEventListener('touchend', (e) => {
+        if (!modal.classList.contains('active') || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+
+      document.addEventListener('keydown', (e) => {
+        if (!modal.classList.contains('active')) return;
+        if (e.key === 'Escape') closeModal();
+        if (e.key === 'ArrowLeft') show(idx - 1);
+        if (e.key === 'ArrowRight') show(idx + 1);
+      });
+    })();
+  </script>
 </body>
 </html>
