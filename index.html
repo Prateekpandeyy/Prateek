@@ -1,106 +1,544 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<title>Resume</title>
-		<meta charset="utf-8">
-     <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>                           <!-- Bootstrap link-->
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">                     <!-- font awosome link-->
-  <script
-  src="https://code.jquery.com/jquery-3.5.1.js"
-  integrity="sha256-QWo7LDvxbWT2tbbQ97B53yJnYU3WhH/C8ycbRAkjPDc="
-  crossorigin="anonymous"></script> 
-  <link rel="stylesheet" href="./style.css" />                                                                                     <!-- jQuery link-->
-  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prateek Pandey | Marriage Biodata</title>
+
+  <!-- Link preview tags for WhatsApp / social sharing -->
+  <meta property="og:title" content="Marriage Biodata — Prateek Pandey" />
+  <meta property="og:description" content="Software Developer | MCA, A.K.S University Satna | B.Sc CS" />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg: #f8f4ec;
+      --card: #ffffff;
+      --primary: #1f3347;      /* Deep Royal Navy */
+      --accent: #b88b4a;       /* Antique Gold */
+      --accent-soft: #f5ecdd;
+      --text: #2f3640;
+      --muted: #6c757d;
+      --border: #e6d7bd;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #fffdf9 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 14px 50px;
+    }
+
+    .action-bar {
+      max-width: 900px;
+      margin: 0 auto 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--accent);
+      background: var(--card);
+      color: var(--primary);
+      padding: 8px 15px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: #142230;
+      border-color: #142230;
+    }
+
+    .biodata-card {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 2px solid var(--accent);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 18px 45px rgba(31, 51, 71, 0.1);
+    }
+
+    .inner-frame {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 34px 36px;
+    }
+
+    .top-invocation {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      letter-spacing: 2px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.7rem;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin: 4px 0 14px;
+    }
+
+    .quick-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .quick-contact a {
+      color: var(--primary);
+      text-decoration: none;
+      background: #f6f8fa;
+      border: 1px solid #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: border-color 0.2s;
+    }
+
+    .quick-contact a:hover {
+      border-color: var(--accent);
+    }
+
+    .photo-box {
+      width: 170px;
+      height: 205px;
+      border-radius: 12px;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--accent), #e5cfa8);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      flex-shrink: 0;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      background: #eee;
+    }
+
+    section {
+      margin-top: 28px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--accent-soft);
+    }
+
+    .section-title i {
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 28px;
+    }
+
+    .info-item {
+      display: flex;
+      gap: 8px;
+      font-size: 0.94rem;
+      padding: 6px 0;
+      border-bottom: 1px dashed #ece3d2;
+    }
+
+    .info-label {
+      font-weight: 600;
+      color: var(--primary);
+      min-width: 145px;
+      flex-shrink: 0;
+    }
+
+    .info-value {
+      color: var(--text);
+    }
+
+    .timeline-card {
+      background: #fcfaf6;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 13px 16px;
+      margin-bottom: 12px;
+    }
+
+    .timeline-card h3 {
+      font-size: 1rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .timeline-card p {
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .tag {
+      background: var(--accent-soft);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.83rem;
+      font-weight: 500;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      transition: all 0.2s;
+    }
+
+    .social-link:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 680px) {
+      .inner-frame {
+        padding: 22px 18px;
+      }
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+      .quick-contact, .social-row {
+        justify-content: center;
+      }
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+      .info-label {
+        min-width: 120px;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .action-bar, .toast {
+        display: none !important;
+      }
+      .biodata-card {
+        box-shadow: none;
+        border-width: 1px;
+      }
+    }
+  </style>
 </head>
 <body>
-	<div class="container">
-	
-	    <div class="row">
-             <div class="col-sm-6 col-lg-6 col-md-6">
-	           <section class="header">
-				<div class="image-responsive">
-					<img src= "./mypic.jpeg" width="80px" class="img-fluid">
-				</div>
-				<h4 class="decription">Prateek Pnadey</h4><br>
-				<h6>Software Developer</h6>
-			
-			   </section>
-	         </div>
-			 <div class="col-sm-6 col-lg-6 col-md-6">
-				<section class="contact">
-				<label>Mobile No : <a href="tel:+91 934939715">9340939715</a></label>
-				<label>Mail Id :<a href = "mailto:pandeyprateek528@gmail.com">pandeyprateek528@gmail.com</a></label>
-				<label>Facebook : <a href="https://www.facebook.com/prateekpandey.pandey.9?mibextid=kFxxJD">See Facebook Profile</a></label>
-				<label>Linked In : <a href="https://www.linkedin.com/in/prateek-pandey-3a506217b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app">See linked in Profile</a></label>
-				<label>Instagram : <a href="https://www.instagram.com/lucky_111111111157583444?utm_source=qr&igsh=bjhiNnJ1MzdqdDd4"> See Instagram Profile</a></label>
-				<label>Git Hub : <a href="https://github.com/Prateekpandeyy/Mazars">https://github.com/Prateekpandeyy/Mazars</a></label>
-				</section>
-			  </div>
-  
+
+  <div class="action-bar">
+    <button class="btn" id="copyBtn" type="button">
+      <i class="fa-solid fa-share-nodes"></i> Copy Share Link
+    </button>
+    <a class="btn" href="https://wa.me/919340939715?text=Hello%20Prateek%2C%20I%20saw%20your%20marriage%20biodata." target="_blank" rel="noopener">
+      <i class="fa-brands fa-whatsapp"></i> WhatsApp
+    </a>
+    <button class="btn btn-primary" onclick="window.print()" type="button">
+      <i class="fa-solid fa-print"></i> Save as PDF
+    </button>
+  </div>
+
+  <main class="biodata-card">
+    <div class="inner-frame">
+      <div class="top-invocation">Marriage Biodata</div>
+
+      <!-- Header -->
+      <header class="hero">
+        <div class="hero-text">
+          <span class="badge">Personal Profile</span>
+          <h1>Prateek Pandey</h1>
+          <p class="subtitle">Software Developer</p>
+          <div class="quick-contact">
+            <a href="tel:+919340939715"><i class="fa-solid fa-phone"></i> +91 93409 39715</a>
+            <a href="mailto:pandeyprateek528@gmail.com"><i class="fa-solid fa-envelope"></i> pandeyprateek528@gmail.com</a>
+          </div>
+        </div>
+        <div class="photo-box">
+          <img src="./mypic.jpeg" alt="Prateek Pandey" onerror="this.src='https://via.placeholder.com/170x205?text=Add+mypic.jpeg'" />
+        </div>
+      </header>
+
+      <!-- Personal Details -->
+      <section>
+        <h2 class="section-title"><i class="fa-solid fa-user"></i> Personal Details</h2>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Full Name</span>
+            <span class="info-value">Prateek Pandey</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Height</span>
+            <span class="info-value">166–167 cm (5'5")</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Diet</span>
+            <span class="info-value">Vegetarian</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Hometown</span>
+            <span class="info-value">Satna, Madhya Pradesh</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Date of Birth</span>
+            <span class="info-value">Update DOB here</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Caste / Gotra</span>
+            <span class="info-value">Update here</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section>
+        <h2 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Education</h2>
+        <div class="timeline-card">
+          <h3>Master of Computer Applications (MCA)</h3>
+          <p>A.K.S. University, Satna</p>
+        </div>
+        <div class="timeline-card">
+          <h3>Bachelor of Science in Computer Science (B.Sc CS)</h3>
+          <p>Govt. Autonomous PG College, Satna</p>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section>
+        <h2 class="section-title"><i class="fa-solid fa-briefcase"></i> Career &amp; Experience</h2>
+        <div class="timeline-card">
+          <h3>Software Developer — Mazars</h3>
+          <p>Worked as a Front-End Developer responsible for the complete front-end architecture and business logic using React JS, including integrated video calling functionality using the Agora API.</p>
+        </div>
+        <div class="timeline-card">
+          <h3>Software Developer — Tradeweb</h3>
+          <p>Built the complete front-end for a stock market application using React JS and advanced UI libraries including DevExtreme Grid, Scheduler, and related components.</p>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section>
+        <h2 class="section-title"><i class="fa-solid fa-code"></i> Technical Skills</h2>
+        <div class="skill-tags">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">React JS</span>
+          <span class="tag">Python</span>
+          <span class="tag">ASP .NET</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Cosmos DB</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">Azure DevOps</span>
+          <span class="tag">SDLC</span>
+        </div>
+      </section>
+
+      <!-- Family Details -->
+      <section>
+        <h2 class="section-title"><i class="fa-solid fa-people-roof"></i> Family Background</h2>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Father's Name</span>
+            <span class="info-value">Update here</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Mother's Name</span>
+            <span class="info-value">Update here</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Siblings</span>
+            <span class="info-value">Update here</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Family Location</span>
+            <span class="info-value">Satna, Madhya Pradesh</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Social & Contact -->
+      <section>
+        <h2 class="section-title"><i class="fa-solid fa-address-card"></i> Contact &amp; Profiles</h2>
+        <div class="social-row">
+          <a class="social-link" href="https://www.linkedin.com/in/prateek-pandey-3a506217b" target="_blank" rel="noopener">
+            <i class="fa-brands fa-linkedin"></i> LinkedIn
+          </a>
+          <a class="social-link" href="https://github.com/Prateekpandeyy/Mazars" target="_blank" rel="noopener">
+            <i class="fa-brands fa-github"></i> GitHub
+          </a>
+          <a class="social-link" href="https://www.facebook.com/prateekpandey.pandey.9?mibextid=kFxxJD" target="_blank" rel="noopener">
+            <i class="fa-brands fa-facebook"></i> Facebook
+          </a>
+          <a class="social-link" href="https://www.instagram.com/lucky_111111111157583444" target="_blank" rel="noopener">
+            <i class="fa-brands fa-instagram"></i> Instagram
+          </a>
+        </div>
+      </section>
+
+      <footer class="footer">
+        With Good Wishes &amp; Warm Regards
+      </footer>
     </div>
-   	<!------------------------------------------------------------------------------End Header----------------------------------------->
-	<main>
-	
-			<section>
-				<div class="row">
-					<div class="col-sm-12 col-lg-12 col-md-12">
-						<h4 class="text-center decription">Quailfication</h4>
-					</div>
-					<div class="col-md-12 col-lg-12 col-sm-12">
-						<div class="qdetails">
-							<p> <i class="fa fa-circle"></i><label>BSC CS : Govt Autonomus PG collage Satna</label></p>
-							<p> <i class="fa fa-circle"></i><label>MCA : A.K.S University Satna</label></p>
-						</div>
-				</div>
-						
-				</div>
-			</section>
-			<!---------------------------------------------------------------------Qualification Section End--------------------------------->
-			<!---------------------------------------------------------------------Skills Section Start-------------------------------------->
-		<section>
-			<div class="row" >
-				<div class="col-sm-12 col-lg-12 col-md-12">
-					<h4 class="text-center decription">Skills (Software Engineer)</h4>
-				</div>
-				
-				<div class="col-md-12 col-lg-12 col-sm-12">
-					<div class="qdetails">
-						<p> <i class="fa fa-circle"></i><label>Front-End Developer : HTML, CSS, JavaScript, Python, React JS</label></p>
-						<p> <i class="fa fa-circle"></i><label>Back-End Developer : ASP .NET, SQL, Cosmos DB</label> </p>
-						<p> <i class="fa fa-circle"></i> <label>Tools : Git Hub, Azure DevOps, SDLC lifecycle</label></p>
-					</div>
-			</div>
-			</div>
-		</section>
-		<!-----------------------------------------------------------------------Skills Section End------------------------------------------>
-		<!-----------------------------------------------------------------------Experience Section Start------------------------------------>
-			<section>
-				<div class="row">
-					<div class="col-sm-12 col-lg-12 col-md-12">
-						<h4 class="text-center decription">Experience</h4>
-					</div>
-					<div class="col-md-12 col-lg-12 col-sm-12">
-						<div class="qdetails">
-							<p> <i class="fa fa-circle"></i><label>MAZARS : I was worked as a Front-End Developer in this project. I was responsibe for entire front-end in this project. We have implemented complete business logic in this project using React JS. I have also applied vedio calling functionality using AGORA api in this project. </label></p>
-							<p> <i class="fa fa-circle"></i><label>Tradeweb : This project is related to Stoke Market. I created entire Front-end for this project. In this project, I got opportunity to learn Multiple React library like DevExtreme grid, Scheduler and many more.</label> </p>
-							
-						</div>
-				</div>
-			</section>
-			
-		<!----------------------------------------------------------------------Experience Section End---------------------------------------->
-		
-		</div>
-	</main>
-</div>
+  </main>
 
+  <div class="toast" id="toast">Link copied to clipboard!</div>
 
-</div>
-
+  <script>
+    document.getElementById('copyBtn').addEventListener('click', function () {
+      const url = window.location.href;
+      navigator.clipboard.writeText(url).then(function () {
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
+      }).catch(function () {
+        prompt('Copy this link to share:', url);
+      });
+    });
+  </script>
 </body>
 </html>
