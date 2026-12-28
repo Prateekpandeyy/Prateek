@@ -7,25 +7,26 @@
 
   <!-- Link preview tags for WhatsApp / social sharing -->
   <meta property="og:title" content="Marriage Biodata — Prateek Pandey" />
-  <meta property="og:description" content="Software Developer | MCA, A.K.S University Satna | B.Sc CS" />
+  <meta property="og:description" content="Banking Sector | Ex-Infosys Software Engineer | MCA, A.K.S. University Satna" />
   <meta property="og:type" content="website" />
 
   <!-- Google Fonts & Font Awesome -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <style>
     :root {
-      --bg: #f8f4ec;
-      --card: #ffffff;
-      --primary: #1f3347;      /* Deep Royal Navy */
-      --accent: #b88b4a;       /* Antique Gold */
-      --accent-soft: #f5ecdd;
-      --text: #2f3640;
+      --bg-1: #faf6ef;
+      --bg-2: #f1e6d2;
+      --card: rgba(255, 255, 255, 0.92);
+      --primary: #1a2d40;
+      --accent: #b88b4a;
+      --accent-soft: #f6ede0;
+      --text: #2e3440;
       --muted: #6c757d;
-      --border: #e6d7bd;
+      --border: #e5d5ba;
     }
 
     * {
@@ -35,86 +36,80 @@
     }
 
     body {
-      font-family: 'Poppins', sans-serif;
-      background: radial-gradient(circle at top, #fffdf9 0%, var(--bg) 100%);
+      font-family: 'Plus Jakarta Sans', sans-serif;
       color: var(--text);
       line-height: 1.65;
-      padding: 24px 14px 50px;
+      padding: 36px 14px 60px;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg-1), var(--bg-2), #fcfaf5);
+      background-size: 200% 200%;
+      animation: ambientShift 14s ease infinite;
+      overflow-x: hidden;
     }
 
-    .action-bar {
-      max-width: 900px;
-      margin: 0 auto 16px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 10px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      border: 1px solid var(--accent);
-      background: var(--card);
-      color: var(--primary);
-      padding: 8px 15px;
-      border-radius: 30px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-
-    .btn:hover {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .btn-primary:hover {
-      background: #142230;
-      border-color: #142230;
+    @keyframes ambientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
 
     .biodata-card {
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
       background: var(--card);
-      border: 2px solid var(--accent);
-      border-radius: 14px;
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--accent);
+      border-radius: 20px;
       padding: 12px;
-      box-shadow: 0 18px 45px rgba(31, 51, 71, 0.1);
+      box-shadow: 0 24px 60px rgba(26, 45, 64, 0.12);
+      animation: cardEnter 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(26px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     .inner-frame {
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 34px 36px;
+      border-radius: 14px;
+      padding: 38px 40px;
     }
 
     .top-invocation {
       text-align: center;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.15rem;
-      letter-spacing: 2px;
+      font-size: 1.2rem;
+      letter-spacing: 3px;
       color: var(--accent);
       text-transform: uppercase;
-      margin-bottom: 18px;
+      margin-bottom: 22px;
+      position: relative;
     }
 
+    .top-invocation::after {
+      content: '';
+      display: block;
+      width: 64px;
+      height: 1.5px;
+      background: var(--accent);
+      margin: 8px auto 0;
+      opacity: 0.7;
+    }
+
+    /* Hero */
     .hero {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 28px;
-      padding-bottom: 26px;
+      gap: 32px;
+      padding-bottom: 30px;
       border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
     }
@@ -128,27 +123,27 @@
       display: inline-block;
       background: var(--accent-soft);
       color: var(--accent);
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 600;
-      letter-spacing: 1px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
-      padding: 4px 12px;
-      border-radius: 20px;
-      margin-bottom: 10px;
+      padding: 5px 14px;
+      border-radius: 30px;
+      margin-bottom: 12px;
     }
 
     .hero h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2.7rem;
+      font-size: 3rem;
       color: var(--primary);
-      line-height: 1.15;
+      line-height: 1.1;
     }
 
     .subtitle {
       font-size: 1.05rem;
       color: var(--accent);
       font-weight: 500;
-      margin: 4px 0 14px;
+      margin: 6px 0 18px;
     }
 
     .quick-contact {
@@ -161,52 +156,70 @@
     .quick-contact a {
       color: var(--primary);
       text-decoration: none;
-      background: #f6f8fa;
-      border: 1px solid #e2e8f0;
-      padding: 6px 12px;
-      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      transition: border-color 0.2s;
+      gap: 8px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .quick-contact a:hover {
+      transform: translateY(-2px);
       border-color: var(--accent);
+      box-shadow: 0 8px 18px rgba(184, 139, 74, 0.16);
     }
 
     .photo-box {
-      width: 170px;
-      height: 205px;
-      border-radius: 12px;
+      width: 180px;
+      height: 220px;
+      border-radius: 16px;
       padding: 5px;
-      background: linear-gradient(135deg, var(--accent), #e5cfa8);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      background: linear-gradient(135deg, var(--accent), #e7d2ae, var(--primary));
+      box-shadow: 0 14px 30px rgba(26, 45, 64, 0.16);
       flex-shrink: 0;
+      animation: floatSoft 6s ease-in-out infinite;
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
     }
 
     .photo-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 8px;
+      border-radius: 12px;
       display: block;
       background: #eee;
+      cursor: pointer;
     }
 
-    section {
-      margin-top: 28px;
+    /* Scroll reveal */
+    .reveal {
+      margin-top: 34px;
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .section-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem;
+      font-size: 1.65rem;
       color: var(--primary);
       display: flex;
       align-items: center;
       gap: 10px;
-      padding-bottom: 6px;
-      margin-bottom: 14px;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
       border-bottom: 2px solid var(--accent-soft);
     }
 
@@ -215,24 +228,25 @@
       font-size: 1.1rem;
     }
 
+    /* Info Grid */
     .info-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px 28px;
+      gap: 10px 30px;
     }
 
     .info-item {
       display: flex;
       gap: 8px;
       font-size: 0.94rem;
-      padding: 6px 0;
-      border-bottom: 1px dashed #ece3d2;
+      padding: 8px 0;
+      border-bottom: 1px dashed #e7dcc8;
     }
 
     .info-label {
       font-weight: 600;
       color: var(--primary);
-      min-width: 145px;
+      min-width: 140px;
       flex-shrink: 0;
     }
 
@@ -240,43 +254,91 @@
       color: var(--text);
     }
 
+    /* Timeline Cards */
     .timeline-card {
       background: #fcfaf6;
       border-left: 3px solid var(--accent);
-      border-radius: 0 8px 8px 0;
-      padding: 13px 16px;
+      border-radius: 0 12px 12px 0;
+      padding: 16px 18px;
       margin-bottom: 12px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .timeline-card:hover {
+      transform: translateX(4px);
+      box-shadow: 0 8px 20px rgba(26, 45, 64, 0.06);
     }
 
     .timeline-card h3 {
-      font-size: 1rem;
+      font-size: 1.02rem;
       color: var(--primary);
       font-weight: 600;
     }
 
+    .timeline-card .meta {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
     .timeline-card p {
-      font-size: 0.9rem;
-      color: var(--text);
+      font-size: 0.91rem;
+      color: var(--muted);
       margin-top: 4px;
     }
 
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 6px;
+    /* Photo Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 14px;
     }
 
-    .tag {
-      background: var(--accent-soft);
-      color: var(--primary);
+    .gallery-item {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background: #efe7d8;
       border: 1px solid var(--border);
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 0.83rem;
-      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(26, 45, 64, 0.08);
     }
 
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.07);
+    }
+
+    .gallery-item::after {
+      content: '\f00e';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      inset: 0;
+      background: rgba(26, 45, 64, 0.38);
+      color: #fff;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .gallery-item:hover::after {
+      opacity: 1;
+    }
+
+    /* Social Row */
     .social-row {
       display: flex;
       flex-wrap: wrap;
@@ -287,101 +349,101 @@
     .social-link {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       text-decoration: none;
       color: var(--primary);
+      background: #fff;
       border: 1px solid var(--border);
-      padding: 7px 14px;
-      border-radius: 8px;
+      padding: 8px 16px;
+      border-radius: 10px;
       font-size: 0.88rem;
-      transition: all 0.2s;
+      transition: all 0.25s ease;
     }
 
     .social-link:hover {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
+      transform: translateY(-2px);
     }
 
     .footer {
       text-align: center;
-      margin-top: 32px;
-      padding-top: 16px;
+      margin-top: 38px;
+      padding-top: 18px;
       border-top: 1px solid var(--border);
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.05rem;
+      font-size: 1.12rem;
       color: var(--accent);
+      letter-spacing: 0.5px;
     }
 
-    .toast {
+    /* Lightbox Modal */
+    .lightbox {
       position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--primary);
-      color: #fff;
-      padding: 10px 20px;
-      border-radius: 30px;
-      font-size: 0.85rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
+      inset: 0;
+      background: rgba(15, 24, 34, 0.9);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+      animation: fadeIn 0.25s ease;
     }
 
-    .toast.show {
-      opacity: 1;
+    .lightbox.open {
+      display: flex;
     }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-btn {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: background 0.2s ease;
+    }
+
+    .lightbox-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .lightbox-close { top: 20px; right: 20px; }
+    .lightbox-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+    .lightbox-next { right: 20px; top: 50%; transform: translateY(-50%); }
 
     @media (max-width: 680px) {
-      .inner-frame {
-        padding: 22px 18px;
-      }
-      .hero {
-        flex-direction: column-reverse;
-        text-align: center;
-      }
-      .quick-contact, .social-row {
-        justify-content: center;
-      }
-      .info-grid {
-        grid-template-columns: 1fr;
-      }
-      .info-label {
-        min-width: 120px;
-      }
-      .hero h1 {
-        font-size: 2.2rem;
-      }
-    }
-
-    @media print {
-      body {
-        background: #fff;
-        padding: 0;
-      }
-      .action-bar, .toast {
-        display: none !important;
-      }
-      .biodata-card {
-        box-shadow: none;
-        border-width: 1px;
-      }
+      .inner-frame { padding: 24px 18px; }
+      .hero { flex-direction: column-reverse; text-align: center; }
+      .quick-contact, .social-row { justify-content: center; }
+      .info-grid { grid-template-columns: 1fr; }
+      .info-label { min-width: 120px; }
+      .hero h1 { font-size: 2.35rem; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
     }
   </style>
 </head>
 <body>
-
-  <div class="action-bar">
-    <button class="btn" id="copyBtn" type="button">
-      <i class="fa-solid fa-share-nodes"></i> Copy Share Link
-    </button>
-    <a class="btn" href="https://wa.me/919340939715?text=Hello%20Prateek%2C%20I%20saw%20your%20marriage%20biodata." target="_blank" rel="noopener">
-      <i class="fa-brands fa-whatsapp"></i> WhatsApp
-    </a>
-    <button class="btn btn-primary" onclick="window.print()" type="button">
-      <i class="fa-solid fa-print"></i> Save as PDF
-    </button>
-  </div>
 
   <main class="biodata-card">
     <div class="inner-frame">
@@ -392,19 +454,19 @@
         <div class="hero-text">
           <span class="badge">Personal Profile</span>
           <h1>Prateek Pandey</h1>
-          <p class="subtitle">Software Developer</p>
+          <p class="subtitle">Banking Sector &bull; Ex-Infosys</p>
           <div class="quick-contact">
             <a href="tel:+919340939715"><i class="fa-solid fa-phone"></i> +91 93409 39715</a>
             <a href="mailto:pandeyprateek528@gmail.com"><i class="fa-solid fa-envelope"></i> pandeyprateek528@gmail.com</a>
           </div>
         </div>
         <div class="photo-box">
-          <img src="./mypic.jpeg" alt="Prateek Pandey" onerror="this.src='https://via.placeholder.com/170x205?text=Add+mypic.jpeg'" />
+          <img src="./mypic.jpeg" alt="Prateek Pandey" class="zoomable" onerror="this.src='https://via.placeholder.com/180x220?text=Add+mypic.jpeg'" />
         </div>
       </header>
 
       <!-- Personal Details -->
-      <section>
+      <section class="reveal">
         <h2 class="section-title"><i class="fa-solid fa-user"></i> Personal Details</h2>
         <div class="info-grid">
           <div class="info-item">
@@ -435,7 +497,7 @@
       </section>
 
       <!-- Education -->
-      <section>
+      <section class="reveal">
         <h2 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Education</h2>
         <div class="timeline-card">
           <h3>Master of Computer Applications (MCA)</h3>
@@ -447,39 +509,23 @@
         </div>
       </section>
 
-      <!-- Experience -->
-      <section>
+      <!-- Career & Experience -->
+      <section class="reveal">
         <h2 class="section-title"><i class="fa-solid fa-briefcase"></i> Career &amp; Experience</h2>
         <div class="timeline-card">
-          <h3>Software Developer — Mazars</h3>
-          <p>Worked as a Front-End Developer responsible for the complete front-end architecture and business logic using React JS, including integrated video calling functionality using the Agora API.</p>
+          <h3>Current Role — Banking Sector</h3>
+          <div class="meta">Present</div>
+          <p>Currently working in the banking sector in Gujarat.</p>
         </div>
         <div class="timeline-card">
-          <h3>Software Developer — Tradeweb</h3>
-          <p>Built the complete front-end for a stock market application using React JS and advanced UI libraries including DevExtreme Grid, Scheduler, and related components.</p>
-        </div>
-      </section>
-
-      <!-- Skills -->
-      <section>
-        <h2 class="section-title"><i class="fa-solid fa-code"></i> Technical Skills</h2>
-        <div class="skill-tags">
-          <span class="tag">HTML</span>
-          <span class="tag">CSS</span>
-          <span class="tag">JavaScript</span>
-          <span class="tag">React JS</span>
-          <span class="tag">Python</span>
-          <span class="tag">ASP .NET</span>
-          <span class="tag">SQL</span>
-          <span class="tag">Cosmos DB</span>
-          <span class="tag">GitHub</span>
-          <span class="tag">Azure DevOps</span>
-          <span class="tag">SDLC</span>
+          <h3>Former Software Engineer — Infosys</h3>
+          <div class="meta">Ex-Infosys &bull; ~3.6 Years</div>
+          <p>Previously worked as a Software Engineer with Infosys for 3.6 years.</p>
         </div>
       </section>
 
       <!-- Family Details -->
-      <section>
+      <section class="reveal">
         <h2 class="section-title"><i class="fa-solid fa-people-roof"></i> Family Background</h2>
         <div class="info-grid">
           <div class="info-item">
@@ -501,15 +547,31 @@
         </div>
       </section>
 
+      <!-- Photo Gallery -->
+      <section class="reveal">
+        <h2 class="section-title"><i class="fa-solid fa-images"></i> Photo Gallery</h2>
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <img src="./gallery1.jpg" alt="Gallery photo 1" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery1.jpg'" />
+          </div>
+          <div class="gallery-item">
+            <img src="./gallery2.jpg" alt="Gallery photo 2" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery2.jpg'" />
+          </div>
+          <div class="gallery-item">
+            <img src="./gallery3.jpg" alt="Gallery photo 3" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery3.jpg'" />
+          </div>
+          <div class="gallery-item">
+            <img src="./gallery4.jpg" alt="Gallery photo 4" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery4.jpg'" />
+          </div>
+        </div>
+      </section>
+
       <!-- Social & Contact -->
-      <section>
-        <h2 class="section-title"><i class="fa-solid fa-address-card"></i> Contact &amp; Profiles</h2>
+      <section class="reveal">
+        <h2 class="section-title"><i class="fa-solid fa-address-card"></i> Social Profiles</h2>
         <div class="social-row">
           <a class="social-link" href="https://www.linkedin.com/in/prateek-pandey-3a506217b" target="_blank" rel="noopener">
             <i class="fa-brands fa-linkedin"></i> LinkedIn
-          </a>
-          <a class="social-link" href="https://github.com/Prateekpandeyy/Mazars" target="_blank" rel="noopener">
-            <i class="fa-brands fa-github"></i> GitHub
           </a>
           <a class="social-link" href="https://www.facebook.com/prateekpandey.pandey.9?mibextid=kFxxJD" target="_blank" rel="noopener">
             <i class="fa-brands fa-facebook"></i> Facebook
@@ -526,18 +588,66 @@
     </div>
   </main>
 
-  <div class="toast" id="toast">Link copied to clipboard!</div>
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-btn lightbox-close" id="lbClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <button class="lightbox-btn lightbox-prev" id="lbPrev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+    <img id="lbImg" src="" alt="Full preview" />
+    <button class="lightbox-btn lightbox-next" id="lbNext" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
 
   <script>
-    document.getElementById('copyBtn').addEventListener('click', function () {
-      const url = window.location.href;
-      navigator.clipboard.writeText(url).then(function () {
-        const toast = document.getElementById('toast');
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 2200);
-      }).catch(function () {
-        prompt('Copy this link to share:', url);
+    // Scroll-reveal animation for sections
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
       });
+    }, { threshold: 0.12 });
+    reveals.forEach((el) => observer.observe(el));
+
+    // Gallery lightbox viewer
+    const zoomables = Array.from(document.querySelectorAll('.zoomable'));
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    let currentIndex = 0;
+
+    function openLightbox(index) {
+      currentIndex = index;
+      lbImg.src = zoomables[currentIndex].src;
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+    }
+
+    function showStep(step) {
+      currentIndex = (currentIndex + step + zoomables.length) % zoomables.length;
+      lbImg.src = zoomables[currentIndex].src;
+    }
+
+    zoomables.forEach((img, idx) => {
+      img.addEventListener('click', () => openLightbox(idx));
+    });
+
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    document.getElementById('lbPrev').addEventListener('click', () => showStep(-1));
+    document.getElementById('lbNext').addEventListener('click', () => showStep(1));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') showStep(-1);
+      if (e.key === 'ArrowRight') showStep(1);
     });
   </script>
 </body>
