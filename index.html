@@ -15,8 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-  <style>
+<style>
     :root {
       --bg-1: #faf6ef;
       --bg-2: #f1e6d2;
@@ -29,7 +28,9 @@
       --border: #e5d5ba;
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -331,6 +332,7 @@
       align-items: center;
       justify-content: center;
       opacity: 0;
+      pointer-events: none;
       transition: opacity 0.25s ease;
     }
 
@@ -378,7 +380,7 @@
       letter-spacing: 0.5px;
     }
 
-    /* Lightbox Modal */
+    /* Legacy Lightbox Modal (keep only if still used in HTML) */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -421,6 +423,7 @@
       align-items: center;
       justify-content: center;
       font-size: 1.1rem;
+      touch-action: manipulation;
       transition: background 0.2s ease;
     }
 
@@ -432,6 +435,66 @@
     .lightbox-prev { left: 20px; top: 50%; transform: translateY(-50%); }
     .lightbox-next { right: 20px; top: 50%; transform: translateY(-50%); }
 
+    /* Full-Screen Mobile Photo Modal */
+    .photo-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(10, 15, 22, 0.96);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .photo-modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .photo-modal img {
+      max-width: 100%;
+      max-height: 92dvh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      transform: scale(0.84);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .photo-modal.active img {
+      transform: scale(1);
+    }
+
+    .photo-modal-close {
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top));
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 28px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      z-index: 10000;
+    }
+
+    .photo-modal-close:active {
+      transform: scale(0.92);
+    }
+
     @media (max-width: 680px) {
       .inner-frame { padding: 24px 18px; }
       .hero { flex-direction: column-reverse; text-align: center; }
@@ -440,6 +503,18 @@
       .info-label { min-width: 120px; }
       .hero h1 { font-size: 2.35rem; }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .lightbox-btn { width: 38px; height: 38px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body, .biodata-card, .photo-box, .reveal, .photo-modal, .photo-modal img {
+        animation: none !important;
+        transition: none !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
     }
   </style>
 </head>
@@ -539,29 +614,36 @@
       </section>
 
       <!-- Photo Gallery -->
-      <section class="reveal">
-        <h2 class="section-title"><i class="fa-solid fa-images"></i> Photo Gallery</h2>
-        <div class="gallery-grid">
-          <div class="gallery-item">
-            <img src="./gallery1.jpg" alt="Gallery photo 1" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery1.jpg'" />
-          </div>
-          <div class="gallery-item">
-            <img src="./gallery2.jpg" alt="Gallery photo 2" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery2.jpg'" />
-          </div>
-          <div class="gallery-item">
-            <img src="./gallery3.jpg" alt="Gallery photo 3" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery3.jpg'" />
-          </div>
-          <div class="gallery-item">
-            <img src="./gallery4.jpg" alt="Gallery photo 4" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery4.jpg'" />
-          </div>
-            <div class="gallery-item">
-            <img src="./gallery5.jpg" alt="Gallery photo 3" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery3.jpg'" />
-          </div>
-          <div class="gallery-item">
-            <img src="./gallery6.jpg" alt="Gallery photo 4" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery4.jpg'" />
-          </div>
-        </div>
-      </section>
+    <section class="reveal">
+  <h2 class="section-title"><i class="fa-solid fa-images"></i> Photo Gallery</h2>
+  <div class="gallery-grid" id="galleryGrid">
+    <div class="gallery-item">
+      <img src="./gallery1.jpg" alt="Gallery photo 1" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery1.jpg'" />
+    </div>
+    <div class="gallery-item">
+      <img src="./gallery2.jpg" alt="Gallery photo 2" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery2.jpg'" />
+    </div>
+    <div class="gallery-item">
+      <img src="./gallery3.jpg" alt="Gallery photo 3" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery3.jpg'" />
+    </div>
+    <div class="gallery-item">
+      <img src="./gallery4.jpg" alt="Gallery photo 4" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery4.jpg'" />
+    </div>
+    <div class="gallery-item">
+      <img src="./gallery5.jpg" alt="Gallery photo 5" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery5.jpg'" />
+    </div>
+    <div class="gallery-item">
+      <img src="./gallery6.jpg" alt="Gallery photo 6" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery6.jpg'" />
+    </div>
+  </div>
+</section>
+
+<!-- Full-screen Mobile Lightbox -->
+<div class="photo-modal" id="photoModal" aria-hidden="true">
+  <button type="button" class="photo-modal-close" id="photoModalClose" aria-label="Close photo">&times;</button>
+  <img id="photoModalImg" src="" alt="Full screen preview" />
+</div>
+
 
       <!-- Social & Contact -->
       <section class="reveal">
@@ -589,59 +671,100 @@
     <button class="lightbox-btn lightbox-next" id="lbNext" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
   </div>
 
-  <script>
-    // Scroll-reveal animation for sections
+<script>
+  (function () {
+    // 1. Scroll-reveal animation for sections
     const reveals = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach((el) => observer.observe(el));
+    if (reveals.length) {
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        reveals.forEach((el) => observer.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('visible'));
+      }
+    }
 
-    // Gallery lightbox viewer
+    // 2. Unified full-screen photo modal (#photoModal)
+    const modal = document.getElementById('photoModal');
+    const modalImg = document.getElementById('photoModalImg');
+    const closeBtn = document.getElementById('photoModalClose');
+    const prevBtn = document.getElementById('photoModalPrev'); // optional
+    const nextBtn = document.getElementById('photoModalNext'); // optional
+
+    if (!modal || !modalImg) return;
+
     const zoomables = Array.from(document.querySelectorAll('.zoomable'));
-    const lightbox = document.getElementById('lightbox');
-    const lbImg = document.getElementById('lbImg');
     let currentIndex = 0;
+    let touchStartX = 0;
+    let touchStartY = 0;
 
-    function openLightbox(index) {
-      currentIndex = index;
-      lbImg.src = zoomables[currentIndex].src;
-      lightbox.classList.add('open');
-      lightbox.setAttribute('aria-hidden', 'false');
+    function renderPhoto(index) {
+      if (!zoomables.length) return;
+      currentIndex = (index + zoomables.length) % zoomables.length;
+      const target = zoomables[currentIndex];
+      modalImg.src = target.currentSrc || target.src;
+      modalImg.alt = target.alt || 'Full screen preview';
     }
 
-    function closeLightbox() {
-      lightbox.classList.remove('open');
-      lightbox.setAttribute('aria-hidden', 'true');
+    function openModal(index) {
+      renderPhoto(index);
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
     }
 
-    function showStep(step) {
-      currentIndex = (currentIndex + step + zoomables.length) % zoomables.length;
-      lbImg.src = zoomables[currentIndex].src;
+    function closeModal() {
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
     }
 
     zoomables.forEach((img, idx) => {
-      img.addEventListener('click', () => openLightbox(idx));
+      img.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openModal(idx);
+      });
     });
 
-    document.getElementById('lbClose').addEventListener('click', closeLightbox);
-    document.getElementById('lbPrev').addEventListener('click', () => showStep(-1));
-    document.getElementById('lbNext').addEventListener('click', () => showStep(1));
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (prevBtn) prevBtn.addEventListener('click', () => renderPhoto(currentIndex - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => renderPhoto(currentIndex + 1));
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
     });
+
+    // Mobile swipe left/right inside full-screen view
+    modal.addEventListener('touchstart', (e) => {
+      if (!modal.classList.contains('active') || e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    modal.addEventListener('touchend', (e) => {
+      if (!modal.classList.contains('active') || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+        renderPhoto(currentIndex + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
 
     document.addEventListener('keydown', (e) => {
-      if (!lightbox.classList.contains('open')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') showStep(-1);
-      if (e.key === 'ArrowRight') showStep(1);
+      if (!modal.classList.contains('active')) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowLeft') renderPhoto(currentIndex - 1);
+      if (e.key === 'ArrowRight') renderPhoto(currentIndex + 1);
     });
-  </script>
+  })();
+</script>
 </body>
 </html>
