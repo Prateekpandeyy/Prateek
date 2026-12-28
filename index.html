@@ -7,7 +7,7 @@
 
   <!-- Link preview tags for WhatsApp / social sharing -->
   <meta property="og:title" content="Marriage Biodata — Prateek Pandey" />
-  <meta property="og:description" content="Banking Sector | Ex-Infosys Software Engineer | MCA, A.K.S. University Satna" />
+  <meta property="og:description" content="IT Manager, Gujarat Gramin Bank | Ex-Infosys Software Engineer | MCA, A.K.S. University Satna" />
   <meta property="og:type" content="website" />
 
   <!-- Google Fonts & Font Awesome -->
@@ -19,7 +19,7 @@
     :root {
       --bg-1: #faf6ef;
       --bg-2: #f1e6d2;
-      --card: rgba(255, 255, 255, 0.92);
+      --card: rgba(255, 255, 255, 0.94);
       --primary: #1a2d40;
       --accent: #b88b4a;
       --accent-soft: #f6ede0;
@@ -91,7 +91,6 @@
       color: var(--accent);
       text-transform: uppercase;
       margin-bottom: 22px;
-      position: relative;
     }
 
     .top-invocation::after {
@@ -363,7 +362,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 64px 14px 20px;
+      padding: 72px 16px 24px;
     }
 
     .photo-modal.active {
@@ -389,18 +388,13 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
     }
 
-    .photo-modal-close {
+    .photo-modal-close,
+    .photo-modal-nav {
       position: fixed;
-      top: max(14px, env(safe-area-inset-top));
-      right: max(14px, env(safe-area-inset-right));
-      width: 46px;
-      height: 46px;
       border: 1px solid rgba(255, 255, 255, 0.45);
       border-radius: 50%;
       background: rgba(20, 28, 38, 0.92);
       color: #fff;
-      font-size: 30px;
-      line-height: 1;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -408,6 +402,26 @@
       touch-action: manipulation;
       z-index: 2147483647;
     }
+
+    .photo-modal-close {
+      top: max(14px, env(safe-area-inset-top));
+      right: max(14px, env(safe-area-inset-right));
+      width: 48px;
+      height: 48px;
+      font-size: 32px;
+      line-height: 1;
+    }
+
+    .photo-modal-nav {
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      font-size: 16px;
+    }
+
+    .photo-modal-prev { left: 12px; }
+    .photo-modal-next { right: 12px; }
 
     @media (max-width: 680px) {
       .inner-frame { padding: 24px 18px; }
@@ -417,6 +431,7 @@
       .info-label { min-width: 120px; }
       .hero h1 { font-size: 2.35rem; }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .photo-modal-nav { width: 38px; height: 38px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -445,7 +460,7 @@
           <p class="subtitle">Banking Sector &bull; Ex-Infosys</p>
         </div>
         <div class="photo-box">
-          <img src="./gallery8.jpg" alt="Prateek Pandey" class="zoomable" onerror="this.src='https://via.placeholder.com/180x220?text=gallery8.jpg'" />
+          <img src="./gallery8.jpg" alt="Prateek Pandey" class="zoomable" />
         </div>
       </header>
 
@@ -527,34 +542,14 @@
       <section class="reveal">
         <h2 class="section-title"><i class="fa-solid fa-images"></i> Photo Gallery</h2>
         <div class="gallery-grid" id="galleryGrid">
-          <div class="gallery-item">
-            <img src="./gallery1.jpg" alt="Gallery photo 1" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery1.jpg'" />
-          </div>
-          <div class="gallery-item">
-            <img src="./gallery2.jpg" alt="Gallery photo 2" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery2.jpg'" />
-          </div>
-          <div class="gallery-item">
-            <img src="./gallery3.jpg" alt="Gallery photo 3" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery3.jpg'" />
-          </div>
-          <div class="gallery-item">
-            <img src="./gallery4.jpg" alt="Gallery photo 4" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery4.jpg'" />
-          </div>
-          <div class="gallery-item">
-            <img src="./gallery5.jpg" alt="Gallery photo 5" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery5.jpg'" />
-          </div>
-          <div class="gallery-item">
-            <img src="./gallery6.jpg" alt="Gallery photo 6" class="zoomable" onerror="this.src='https://via.placeholder.com/400x500?text=gallery6.jpg'" />
-          </div>
+          <div class="gallery-item"><img src="./gallery1.jpg" alt="Gallery photo 1" class="zoomable" /></div>
+          <div class="gallery-item"><img src="./gallery2.jpg" alt="Gallery photo 2" class="zoomable" /></div>
+          <div class="gallery-item"><img src="./gallery3.jpg" alt="Gallery photo 3" class="zoomable" /></div>
+          <div class="gallery-item"><img src="./gallery4.jpg" alt="Gallery photo 4" class="zoomable" /></div>
+          <div class="gallery-item"><img src="./gallery5.jpg" alt="Gallery photo 5" class="zoomable" /></div>
+          <div class="gallery-item"><img src="./gallery6.jpg" alt="Gallery photo 6" class="zoomable" /></div>
         </div>
       </section>
-
-      <!-- Full-Screen Mobile Photo Modal -->
-      <div class="photo-modal" id="photoModal" aria-hidden="true">
-        <button type="button" class="photo-modal-close" id="photoModalClose" aria-label="Close photo">&times;</button>
-        <div class="photo-modal-stage">
-          <img id="photoModalImg" src="" alt="Full screen preview" />
-        </div>
-      </div>
 
       <!-- Social & Contact -->
       <section class="reveal">
@@ -572,8 +567,31 @@
     </div>
   </main>
 
+  <!-- Full-Screen Mobile Photo Modal (kept directly under body) -->
+  <div class="photo-modal" id="photoModal" aria-hidden="true">
+    <button type="button" class="photo-modal-close" id="photoModalClose" aria-label="Close photo">&times;</button>
+    <button type="button" class="photo-modal-nav photo-modal-prev" id="photoModalPrev" aria-label="Previous photo">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <div class="photo-modal-stage">
+      <img id="photoModalImg" src="" alt="Full screen preview" />
+    </div>
+    <button type="button" class="photo-modal-nav photo-modal-next" id="photoModalNext" aria-label="Next photo">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+
   <script>
     (function () {
+      const FALLBACK_IMG =
+        "data:image/svg+xml," +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">' +
+            '<rect width="400" height="500" fill="#f6ede0"/>' +
+            '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#1a2d40" font-family="sans-serif" font-size="20">Photo Unavailable</text>' +
+          '</svg>'
+        );
+
       // Scroll reveal
       const reveals = document.querySelectorAll('.reveal');
       if (reveals.length) {
@@ -592,12 +610,21 @@
         }
       }
 
-      // Full-screen photo modal
       const modal = document.getElementById('photoModal');
       const modalImg = document.getElementById('photoModalImg');
       const closeBtn = document.getElementById('photoModalClose');
-      const imgs = Array.from(document.querySelectorAll('#galleryGrid .zoomable, .photo-box .zoomable'));
+      const prevBtn = document.getElementById('photoModalPrev');
+      const nextBtn = document.getElementById('photoModalNext');
+      const imgs = Array.from(document.querySelectorAll('.zoomable'));
       if (!modal || !modalImg || !closeBtn) return;
+
+      imgs.forEach((img) => {
+        img.addEventListener('error', () => {
+          if (img.dataset.fallbackApplied) return;
+          img.dataset.fallbackApplied = '1';
+          img.src = FALLBACK_IMG;
+        });
+      });
 
       let idx = 0;
       let startX = 0;
@@ -636,6 +663,9 @@
         e.stopPropagation();
         closeModal();
       });
+
+      if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); show(idx - 1); });
+      if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); show(idx + 1); });
 
       modal.addEventListener('click', (e) => {
         if (e.target === modal || e.target.classList.contains('photo-modal-stage')) {
